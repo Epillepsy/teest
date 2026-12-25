@@ -127,12 +127,12 @@ const chip: Record<string, string> = { deload: 'Deload', test: 'Test', rest: 'Re
               <span>plan {{ s.km }} km</span>
               <input
                 v-if="s.km > 0"
-                type="number"
-                step="0.1"
-                min="0"
+                type="text"
                 inputmode="decimal"
+                autocomplete="off"
                 :placeholder="store.status(s).done ? km1(store.status(s).km) : 'actual'"
                 :value="store.progress.km[s.id] ?? ''"
+                @keydown.enter="($event.target as HTMLInputElement).blur()"
                 :aria-label="'Actual km for ' + s.name"
                 @change="store.setKm(s, ($event.target as HTMLInputElement).value)"
               />

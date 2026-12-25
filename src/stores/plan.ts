@@ -3,7 +3,7 @@ import { computed, ref, shallowRef } from 'vue'
 import { db } from '@/lib/db'
 import { SOLIRUN_PLAN, type Plan, type PlanSession } from '@/lib/plan/solirun'
 import { parsePlanFile, toPlanFile } from '@/lib/plan/file'
-import { emptyProgress, PLAN_KEY, PLAN_PROGRESS_KEY, matchRuns, sessionStatus, weekTotals, type PlanProgress } from '@/lib/plan/progress'
+import { emptyProgress, parseKm, PLAN_KEY, PLAN_PROGRESS_KEY, matchRuns, sessionStatus, weekTotals, type PlanProgress } from '@/lib/plan/progress'
 import { useActivities } from './activities'
 
 export const usePlan = defineStore('plan', () => {
@@ -60,9 +60,9 @@ export const usePlan = defineStore('plan', () => {
   }
 
   async function setKm(s: PlanSession, text: string) {
-    const v = parseFloat(text)
+    const v = parseKm(text)
     const p = progress.value
-    if (text.trim() === '' || !Number.isFinite(v) || v < 0) delete p.km[s.id]
+    if (v === undefined) delete p.km[s.id]
     else p.km[s.id] = v
     progress.value = { ...p }
     await persist()
