@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ActivitySummary } from '@/types'
 import { currentWeekIndex, parseDay, SOLIRUN_PLAN as plan } from '@/lib/plan/solirun'
-import { emptyProgress, matchRuns, sessionStatus, weekTotals } from '@/lib/plan/progress'
+import { emptyProgress, matchRuns, parseKm, sessionStatus, weekTotals } from '@/lib/plan/progress'
 
 function run(id: string, isoDate: string, km: number, hour = 18): ActivitySummary {
   const d = parseDay(isoDate)
@@ -108,5 +108,19 @@ describe('sessionStatus', () => {
     const t = weekTotals(w, (s) => sessionStatus(s, emptyProgress(), matches, byId))
     expect(t).toMatchObject({ done: 1, total: 2, planned: 12 })
     expect(t.km).toBeCloseTo(7.4)
+  })
+})
+
+describe('parseKm', () => {
+  it('accepts a comma or a dot as decimal separator', () => {
+    expect(parseKm('7,5')).toBe(7.5)
+    expect(parseKm('7.5')).toBe(7.5)
+    expect(parseKm(' 10,25 ')).toBe(10.25)
+    expect(parseKm('8')).toBe(8)
+    expect(parseKm(',5')).toBe(0.5)
+  })
+
+  it('rejects empty or invalid input', () => {
+    for (const t of ['', ' ', 'abc', '7,5,1', '-3', '7.5km']) expect(parseKm(t)).toBeUndefined()
   })
 })

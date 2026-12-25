@@ -18,7 +18,7 @@ describe('plan store', () => {
     const store = usePlan()
     await store.load()
     await store.setDone(session('w2-long'), true)
-    await store.setKm(session('w2-long'), '7.5')
+    await store.setKm(session('w2-long'), '7,5')
     await store.setNote(2, 'legs ok')
 
     setActivePinia(createPinia())

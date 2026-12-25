@@ -16,6 +16,17 @@ export interface PlanProgress {
   notes: Record<string, string>
 }
 
+/**
+ * Parses a km entry typed by the runner. Accepts a comma or a dot as the decimal separator
+ * ("7,5" from French keyboards, "7.5"). Returns undefined for empty or invalid input.
+ */
+export function parseKm(text: string): number | undefined {
+  const t = text.trim().replace(/\s+/g, '').replace(',', '.')
+  if (!/^\d+(\.\d*)?$|^\.\d+$/.test(t)) return undefined
+  const v = Number(t)
+  return Number.isFinite(v) ? v : undefined
+}
+
 export const emptyProgress = (): PlanProgress => ({ done: {}, km: {}, notes: {} })
 
 export interface SessionStatus {
